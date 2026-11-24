@@ -1,0 +1,197 @@
+<p align="center">
+  <img src="docs/img/sabia.png" alt="Sabiá-laranjeira, símbolo do Sabiá Live" width="160">
+</p>
+
+<h1 align="center">Sabiá Live</h1>
+
+Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, limpeza de ruído e controle de microfonia.
+Cada plugin faz uma coisa só, gasta menos de 1 % de um núcleo do processador e adiciona pouca ou nenhuma latência.
+Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
+
+**Versão 0.3.1 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
+
+[**Baixar o instalador**](https://github.com/RubensLuteroDev/sabia-live/releases)
+
+![Sabiá Tunes](docs/img/SabiaTunes.png)
+
+## Os plugins
+
+| Plugin | O que faz | CPU* | Latência |
+|---|---|---|---|
+| **Sabiá Tunes** | Afinação natural da voz. Detecta o tom sozinho e preserva vibrato, melisma e a expressão do cantor. | 0,23 % | 1,0–2,6 ms |
+| **Sabiá Generation** | Outras vozes (até 3 partes: individual, dupla ou coral) numa sala virtual. No modo **Referência de notas**, fica no canal do teclado ou violão e guia o tom das vozes do grupo. | 0,46 % | 0 ms na voz original |
+| **Sabiá Clean** | Ruído da rede elétrica (50/60 Hz) e ruído de fundo, em microfones e instrumentos. Isola peças de bateria. | 0,18 % | 0 ms (Ao vivo) / ~11 ms / ~43 ms |
+| **Sabiá Anti-feedback** | Encontra e corta a microfonia sem filtrar voz, guitarra ou baixo. | 0,23 % | 0 ms |
+
+\* Porcentagem de um núcleo, medida num host VST3 de teste a 48 kHz. O dobro de um show com banda completa
+(10 vozes, 4 harmonizadores e 6 instrumentos) usa de 7 a 8,5 % de um núcleo.
+
+## Instalação
+
+1. Baixe `SabiaLive-0.3.1-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
+2. Execute o instalador. Os plugins vão para `C:\Program Files\Common Files\VST3`.
+3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean** e **Sabiá Anti-feedback**.
+
+O instalador ainda não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
+Clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+## Primeiros passos
+
+**Ordem na faixa de voz de acordo com a necessidade, primeiro limpar o som depois afinação:** Sabiá Clean → Sabiá Anti-feedback → Sabiá Tunes → Sabiá Generation.
+
+1. Em cada faixa de voz, escolha o **tipo de voz** de quem canta (Soprano, Contralto, Tenor ou Barítono).
+2. Deixe o **Tom** em **Auto (detectar)**. O plugin descobre o tom pela música.
+3. Coloque todas as vozes da mesma banda no mesmo **GRUPO** (A, B, C ou D). Elas passam a compartilhar o tom e a voz principal.
+4. Na voz principal, deixe **Função** em "Voz principal". Nos backings, use "Segunda voz / Backing".
+
+Os plugins não pedem configuração de roteamento. Plugins do mesmo grupo se comunicam sozinhos dentro do computador (Sabiá Link).
+
+## Como funciona o afinador (Sabiá Tunes)
+
+O Sabiá Tunes separa **a nota que o cantor quis cantar** da **expressão** com que ele canta.
+
+1. **Detecção.** A cada instante, o plugin mede a frequência da voz em duas etapas: uma estimativa rápida e depois um refino só em volta dela.
+   A faixa de detecção depende do tipo de voz: Soprano de 150 a 1200 Hz, Contralto de 110 a 900 Hz, Tenor de 85 a 700 Hz e Barítono de 65 a 520 Hz.
+2. **Centro da nota.** O plugin calcula o centro da nota, descontando o vibrato. É esse centro que ele compara com a afinação certa.
+3. **Correção constante dentro da nota.** O plugin desloca a nota inteira pelo mesmo tanto, sem achatar o pitch.
+   Por isso o vibrato, os ornamentos e a respiração passam intactos e a voz não soa robótica.
+4. **Ataque preservado.** A correção entra em rampa no começo da nota, então a "escorregada" natural da entrada (scoop) continua lá.
+   Em notas rápidas em sequência (melisma), a correção é mais leve.
+5. **Tolerância humana.** Desvios muito pequenos não são corrigidos. O knob **Naturalidade** controla quanto:
+   0 % é precisão máxima e 100 % é mais solto e humano. O padrão é 55 %.
+6. **Escolha da nota.** O plugin prefere as notas do tom da música. Notas fora do tom, quando cantadas com clareza ou repetidas na música, são respeitadas.
+   Enquanto o tom ainda não foi detectado, ele afina pela nota mais próxima (modo cromático).
+
+A latência é de meio período de uma nota típica do tipo de voz: cerca de 1,0 ms para soprano e 2,6 ms para barítono.
+
+### De onde vem o tom
+
+Com **Tom** em **Auto**:
+
+- se o grupo tiver um Sabiá Generation em **Referência de notas**, o tom do instrumento manda (o painel mostra "pelo teclado");
+- senão, o plugin detecta o tom pela própria melodia somada às notas das outras vozes do mesmo grupo.
+
+Se você já sabe o tom, escolha-o na lista (por exemplo "Ré maior"). Assim o plugin não precisa detectar.
+
+### Controles
+
+| Controle | O que faz |
+|---|---|
+| **Tipo de voz** | Define a faixa de detecção e a latência. Escolha a voz de quem canta. |
+| **Tom** | Auto (detectar) ou um tom fixo, maior ou menor. |
+| **Estilo** | Ajusta o comportamento ao gênero: Pop, Gospel, Worship, Coral, Rock, Lírico, Sertanejo, MPB / Bossa, Samba / Pagode, R&B / Soul. Veja a tabela abaixo. |
+| **Função** | Voz principal ou Segunda voz / Backing. A segunda voz acompanha a principal do grupo e evita notas que choquem com ela. |
+| **Grupo** | A, B, C ou D. Vozes do mesmo grupo compartilham o tom e a voz principal. |
+| **Naturalidade** | 0 % = precisão máxima, 100 % = mais solto. |
+| **Sustentar** | Segura as notas longas para que não "escorreguem". Com ele ligado, o knob **Vibrato** define quanto do vibrato do cantor passa (0 % = nota reta, 100 % = vibrato intacto). |
+| **Cantor iniciante** | Para quem canta a música inteira um pouco acima ou abaixo da banda, por exemplo sempre 30 cents abaixo. O plugin aprende esse desvio em cerca de 3 segundos, escolhe a nota que a pessoa quis cantar e leva até a afinação da banda. Use com Naturalidade baixa. |
+| **Volume da voz** | Volume de saída da voz afinada. |
+
+O que cada **Estilo** muda:
+
+| Estilo | Comportamento |
+|---|---|
+| Pop | Equilibrado. É o ponto de partida. |
+| Gospel, R&B / Soul | Mais liberdade para blue notes e para notas fora do tom, com correção mais leve em melismas. |
+| Worship | Tolerância maior e ataque mais lento. A segunda voz pode usar 2ª, 7ª e 9ª. |
+| Coral | Mais rigor com o tom e afinação justa nas terças e sextas contra a voz principal. |
+| Rock | Tolerância maior, libera blue notes e preserva mais o ataque. |
+| Lírico | Janela de vibrato mais larga (vibratos amplos) e afinação justa parcial. |
+| Sertanejo | Próximo do Pop, com um pouco mais de rigor no tom. |
+| MPB / Bossa, Samba / Pagode | Aceitam mais notas fora do tom e acordes com extensões. |
+
+### Presets
+
+| Preset | Quando usar |
+|---|---|
+| Natural (padrão) | A maioria dos casos. |
+| Ao vivo - Precisão | Quando a afinação precisa ficar bem no centro (Naturalidade 20 %). |
+| Balada suave (bem humano) | Músicas lentas, com a correção quase imperceptível (85 %). |
+| Gospel, Worship, Coral, Rock, Sertanejo, MPB / Bossa | Já trazem o estilo e a naturalidade certos para o gênero. |
+| Notas longas retas | Liga o Sustentar com pouco vibrato. |
+| Cantor iniciante | Liga o modo Cantor iniciante com precisão máxima. |
+
+## Sabiá Generation: outras vozes
+
+![Sabiá Generation](docs/img/SabiaGeneration.png)
+
+O Sabiá Generation cria até **3 outras vozes** a partir da voz da faixa. A voz original passa sem latência.
+As vozes geradas entram de 20 a 50 ms depois, como cantores de verdade.
+
+- **Voz de entrada, Tom, Estilo e Grupo** funcionam como no Sabiá Tunes.
+- **Voz original:** "Passa (mesma faixa)" mantém a voz original junto com as vozes geradas. "Muda (faixa auxiliar)" deixa sair só as vozes geradas. Use esse modo numa faixa auxiliar que recebe a voz por envio.
+- Para cada voz (1, 2 e 3):
+  - **Tipo de voz:** Soprano, Contralto, Tenor ou Barítono, que define o timbre do cantor gerado.
+  - **Intervalo:** Uníssono (dobra), 3ª acima, 3ª abaixo, 4ª acima, 5ª acima, 5ª abaixo, 6ª abaixo, Oitava acima ou Oitava abaixo. Os intervalos seguem a escala do tom, então a 3ª pode ser maior ou menor conforme a nota.
+  - **Caráter:** Cantor individual, Dupla, Coral (4 cantores), Coral adulto (timbre mais escuro), Coral infantil (vozes leves, pouco vibrato) ou Coral worship (aéreo, ataque suave).
+  - **Volume, ângulo e distância:** a posição do cantor numa sala virtual, em relação a um microfone fixo. Arraste os pontos 1, 2 e 3 no desenho da sala. Duplo clique volta ao padrão.
+
+Quando há uma Referência de notas no grupo, as vozes geradas preferem as notas do acorde que o instrumento está tocando.
+
+### Referência de notas (teclado, piano ou violão)
+
+1. No canal do instrumento, coloque um Sabiá Generation.
+2. Escolha **MODO > Referência de notas** ou o preset "Referência de notas (teclado)".
+3. Use o mesmo grupo das vozes.
+4. Quando o instrumento toca, o plugin mostra **OUVINDO**. As vozes do grupo mostram "Referência de notas do grupo: OUVINDO".
+
+O som do instrumento passa sem mudança e sem latência. Não é preciso criar envio (send) nem fazer roteamento.
+
+## Sabiá Clean: ruído
+
+![Sabiá Clean](docs/img/SabiaClean.png)
+
+- **Sinal:** "Microfone (voz)" aprende o ruído nas pausas da voz. "Instrumento" aprende enquanto o instrumento toca.
+- **Filtro de rede elétrica:** acha sozinho a rede (50 ou 60 Hz) e retira o zumbido e seus harmônicos com filtros estreitos, sem latência.
+  O knob **Harmônicos da rede** define quantos tratar: 8 para graves, e de 16 a 24 para captador single coil e DI.
+- **Corte de graves:** 60, 80, 100 ou 120 Hz, a 24 dB/oitava. Tira ronco de palco, vento e estalos de "p".
+- **Redução de ruído:** chiado, ar-condicionado e vazamento. 0 % desliga. O modo define a latência:
+  - **Ao vivo (0 ms):** redução por faixas, ideal para palco;
+  - **Estúdio (~11 ms):** mais precisa;
+  - **Gravado (~43 ms):** mais resolução, para material gravado (a DAW compensa a latência).
+- **Peça da bateria:** em microfones de bateria, escolha a peça (bumbo, caixa, chimbal, tons...). A Redução passa a retirar o vazamento das outras peças.
+
+## Sabiá Anti-feedback: microfonia
+
+![Sabiá Anti-feedback](docs/img/SabiaAntiFeedback.png)
+
+O plugin procura apitos que crescem e se mantêm numa única frequência e coloca até 8 filtros estreitos, de cerca de 8 Hz cada.
+Notas cantadas ou tocadas que decaem naturalmente não viram filtro. Um apito que cresce 20 dB por segundo é cortado em cerca de 1,3 s.
+
+- **Sensibilidade:** comece em 50 %. Suba se algum apito escapar.
+- **Profundidade máxima:** o corte máximo de cada filtro.
+- **Congelar filtros:** mantém os filtros atuais e para de procurar novos. Use depois de passar o som.
+- **Zerar filtros** remove os filtros aprendidos. **Desligar** desliga o plugin e apaga os filtros.
+
+**Na passagem de som:** abra os microfones aos poucos até perto da microfonia, deixe o plugin criar os filtros e então ligue **Congelar**.
+
+## Dicas para ao vivo
+
+- Buffer da interface de áudio: 64 ou 128 amostras ou de acordo com sua capacidade de CPU.
+- Notebook: ligue na tomada e use o plano de energia "Alto desempenho".
+- Feche as janelas dos plugins durante o show. A interface só gasta processador quando está aberta.
+- Use um grupo por banda ou por coro. Se houver duas bandas na mesma sessão, use grupos diferentes.
+
+## Apoie
+
+O Sabiá Live é desenvolvido de forma independente por Rubens Lutero da Silva, a partir de testes com músicos, cantores e coros.
+Se ele ajuda no seu ministério, banda ou estúdio, você pode apoiar com um Pix. A chave está no botão **sobre** de qualquer plugin.
+
+O nome vem do Sabiá-laranjeira (*Turdus rufiventris*), ave símbolo do Brasil.
+
+## Licença
+
+O Sabiá Live é **gratuito**, inclusive para uso **profissional e comercial**: shows, cultos, eventos, gravações, estúdios e produções pagas.
+A condição é dar o crédito:
+
+> **Sabiá Live, por Rubens Lutero da Silva**
+
+Coloque o crédito onde houver créditos ou ficha técnica: encarte, descrição do vídeo, créditos do evento ou da produção.
+O áudio que você produz com os plugins é seu, sem pagamento de royalties, aceitamos doações para manter o projeto.
+
+Não é permitido vender, alugar ou redistribuir os plugins ou o instalador, nem modificá-los ou descompilá-los.
+Para indicar o Sabiá Live a alguém, compartilhe o link desta página.
+
+Texto completo: [LICENSE.md](LICENSE.md).
+
+VST é marca registrada da Steinberg Media Technologies GmbH.

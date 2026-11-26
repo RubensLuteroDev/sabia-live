@@ -8,11 +8,17 @@ Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, lim
 Cada plugin faz uma coisa só, gasta menos de 1 % de um núcleo do processador e adiciona pouca ou nenhuma latência.
 Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
-**Versão 0.3.1 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
+**Versão 0.3.4 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
 
 [**Baixar o instalador**](https://github.com/RubensLuteroDev/sabia-live/releases)
 
 ![Sabiá Tunes](docs/img/SabiaTunes.png)
+
+## Novidades da 0.3.4
+
+- **Sabiá Clean, captura do vazamento:** novos botões **Capturar**, **Limpar**, **Salvar** e **Abrir** guardam o espectro do vazamento de um microfone e passam a retirá-lo. A captura vai no projeto e pode ser salva em arquivo (`.sabiacap`).
+- **Sabiá Clean, modo Ao vivo:** o redutor aprende o piso de ruído em poucos segundos (antes podia levar dezenas de segundos) e chega a cerca de 20 dB de redução em ruído constante.
+- A janela do Sabiá Clean ficou mais alta (1000 x 536).
 
 ## Os plugins
 
@@ -28,7 +34,7 @@ Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
 ## Instalação
 
-1. Baixe `SabiaLive-0.3.1-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
+1. Baixe `SabiaLive-0.3.4-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
 2. Execute o instalador. Os plugins vão para `C:\Program Files\Common Files\VST3`.
 3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean** e **Sabiá Anti-feedback**.
 
@@ -128,6 +134,8 @@ As vozes geradas entram de 20 a 50 ms depois, como cantores de verdade.
 
 Quando há uma Referência de notas no grupo, as vozes geradas preferem as notas do acorde que o instrumento está tocando.
 
+Com **Tom** em **Auto**, as vozes em 3ª, 4ª, 5ª e 6ª só entram depois que o plugin detecta o tom, o que leva de alguns segundos a cerca de 15 s. Uníssono e oitava funcionam desde o início. Para as vozes entrarem logo, escolha o tom na lista ou use a Referência de notas.
+
 ### Referência de notas (teclado, piano ou violão)
 
 1. No canal do instrumento, coloque um Sabiá Generation.
@@ -150,6 +158,13 @@ O som do instrumento passa sem mudança e sem latência. Não é preciso criar e
   - **Estúdio (~11 ms):** mais precisa;
   - **Gravado (~43 ms):** mais resolução, para material gravado (a DAW compensa a latência).
 - **Peça da bateria:** em microfones de bateria, escolha a peça (bumbo, caixa, chimbal, tons...). A Redução passa a retirar o vazamento das outras peças.
+- **Captura do vazamento (novo na 0.3.4):** retira o que vaza de outros instrumentos para um microfone, por exemplo a banda no microfone do sax.
+  1. Deixe o vazamento tocar **sem** o instrumento daquele microfone e aperte **Capturar**. Aperte **Parar** depois de 5 a 20 s (a captura para sozinha em 30 s).
+  2. Suba o botão **Redução**: a captura só age com a redução acima de 0 %.
+  3. **Usar captura** liga e desliga. **Nível da captura** (de -12 a +12 dB): mais retira mais vazamento, mas pode afetar o instrumento.
+  4. A captura vai junto com o projeto e com os presets da DAW. **Salvar...** e **Abrir...** gravam e leem um arquivo `.sabiacap`, para reutilizar em outros projetos, outras DAWs e outros computadores.
+
+  Funciona melhor com vazamento contínuo (teclado, violão, baixo, ar-condicionado) nos modos Estúdio e Gravado. Pancadas de bateria rendem menos, e o modo Ao vivo aproveita pouco, porque usa só 6 faixas.
 
 ## Sabiá Anti-feedback: microfonia
 

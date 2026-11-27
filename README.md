@@ -8,11 +8,19 @@ Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, lim
 Cada plugin faz uma coisa só, gasta menos de 1 % de um núcleo do processador e adiciona pouca ou nenhuma latência.
 Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
-**Versão 0.3.4 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
+**Versão 0.3.5 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
 
 [**Baixar o instalador**](https://github.com/RubensLuteroDev/sabia-live/releases)
 
 ![Sabiá Tunes](docs/img/SabiaTunes.png)
+
+## Novidades da 0.3.5
+
+- **Sabiá Generation:** novo motor de cantores com marcas de pitch mais estáveis e menos coloração metálica.
+- A soprosidade agora vem dos agudos da própria voz. O ruído branco artificial foi removido.
+- Duplas e corais têm variações próprias de fase, formante, entrada, vibrato e afinação. Os estilos ficaram mais distintos.
+- O antigo preset infantil, que forçava demais uma voz adulta, virou **Coral jovem**.
+- Os corais usam até 2 cantores completos por parte e até 3 partes. Isso evita empilhar cópias iguais e reduz o processamento.
 
 ## Novidades da 0.3.4
 
@@ -25,16 +33,16 @@ Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 | Plugin | O que faz | CPU* | Latência |
 |---|---|---|---|
 | **Sabiá Tunes** | Afinação natural da voz. Detecta o tom sozinho e preserva vibrato, melisma e a expressão do cantor. | 0,23 % | 1,0–2,6 ms |
-| **Sabiá Generation** | Outras vozes (até 3 partes: individual, dupla ou coral) numa sala virtual. No modo **Referência de notas**, fica no canal do teclado ou violão e guia o tom das vozes do grupo. | 0,46 % | 0 ms na voz original |
+| **Sabiá Generation** | Outras vozes (até 3 partes; até 6 fontes no coral) numa sala virtual. No modo **Referência de notas**, fica no canal do teclado ou violão e guia o tom das vozes do grupo. | 0,52 % (1 voz) | 0 ms na voz original |
 | **Sabiá Clean** | Ruído da rede elétrica (50/60 Hz) e ruído de fundo, em microfones e instrumentos. Isola peças de bateria. | 0,18 % | 0 ms (Ao vivo) / ~11 ms / ~43 ms |
 | **Sabiá Anti-feedback** | Encontra e corta a microfonia sem filtrar voz, guitarra ou baixo. | 0,23 % | 0 ms |
 
 \* Porcentagem de um núcleo, medida num host VST3 de teste a 48 kHz. O dobro de um show com banda completa
-(10 vozes, 4 harmonizadores e 6 instrumentos) usa de 7 a 8,5 % de um núcleo.
+(10 vozes, 4 harmonizadores e 6 instrumentos) usa cerca de 10 % de um núcleo.
 
 ## Instalação
 
-1. Baixe `SabiaLive-0.3.4-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
+1. Baixe `SabiaLive-0.3.5-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
 2. Execute o instalador. Os plugins vão para `C:\Program Files\Common Files\VST3`.
 3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean** e **Sabiá Anti-feedback**.
 
@@ -121,7 +129,7 @@ O que cada **Estilo** muda:
 
 ![Sabiá Generation](docs/img/SabiaGeneration.png)
 
-O Sabiá Generation cria até **3 outras vozes** a partir da voz da faixa. A voz original passa sem latência.
+O Sabiá Generation cria até **3 partes de outras vozes** a partir da voz da faixa. Cada parte pode ser um cantor ou uma dupla; juntas, as três partes formam corais de até 6 fontes independentes. A voz original passa sem latência.
 As vozes geradas entram de 20 a 50 ms depois, como cantores de verdade.
 
 - **Voz de entrada, Tom, Estilo e Grupo** funcionam como no Sabiá Tunes.
@@ -129,7 +137,7 @@ As vozes geradas entram de 20 a 50 ms depois, como cantores de verdade.
 - Para cada voz (1, 2 e 3):
   - **Tipo de voz:** Soprano, Contralto, Tenor ou Barítono, que define o timbre do cantor gerado.
   - **Intervalo:** Uníssono (dobra), 3ª acima, 3ª abaixo, 4ª acima, 5ª acima, 5ª abaixo, 6ª abaixo, Oitava acima ou Oitava abaixo. Os intervalos seguem a escala do tom, então a 3ª pode ser maior ou menor conforme a nota.
-  - **Caráter:** Cantor individual, Dupla, Coral (4 cantores), Coral adulto (timbre mais escuro), Coral infantil (vozes leves, pouco vibrato) ou Coral worship (aéreo, ataque suave).
+  - **Caráter:** Cantor individual, Dupla, Coral contemporâneo, Coral adulto, Coral jovem ou Coral worship. Os modos de coral criam dois cantores diferentes por parte; combinando as três partes, o conjunto chega a seis fontes.
   - **Volume, ângulo e distância:** a posição do cantor numa sala virtual, em relação a um microfone fixo. Arraste os pontos 1, 2 e 3 no desenho da sala. Duplo clique volta ao padrão.
 
 Quando há uma Referência de notas no grupo, as vozes geradas preferem as notas do acorde que o instrumento está tocando.

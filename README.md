@@ -8,11 +8,17 @@ Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, lim
 Cada plugin faz uma coisa só, gasta menos de 1 % de um núcleo do processador e adiciona pouca ou nenhuma latência.
 Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
-**Versão 0.3.5 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
+**Versão 0.3.6 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
 
 [**Baixar o instalador**](https://github.com/RubensLuteroDev/sabia-live/releases)
 
 ![Sabiá Tunes](docs/img/SabiaTunes.png)
+
+## Novidades da 0.3.6
+
+- **Sabiá Anti-feedback, corte completo:** antes o filtro podia parar em cerca de -9 dB e parte do apito continuava passando. Agora ele continua aprofundando enquanto ainda sobrar apito naquela frequência, até a **Profundidade máxima**.
+- **Sabiá Anti-feedback, microfonia grave:** nova análise separada para 50–280 Hz, com resolução cerca de 4 vezes maior. Antes o plugin não procurava nada abaixo de 100 Hz. Voz grave, nota sustentada de teclado e bumbo continuam sem filtros.
+- Instalação: explicação do erro **0xc0e90002** (Controle Inteligente de Aplicativos do Windows 11).
 
 ## Novidades da 0.3.5
 
@@ -42,12 +48,23 @@ Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
 ## Instalação
 
-1. Baixe `SabiaLive-0.3.5-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
+1. Baixe `SabiaLive-0.3.6-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
 2. Execute o instalador. Os plugins vão para `C:\Program Files\Common Files\VST3`.
 3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean** e **Sabiá Anti-feedback**.
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
 Clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+### Erro 0xc0e90002 ao abrir o plugin
+
+Se a DAW mostrar uma mensagem como *"...Sabiá Tunes.vst3 não foi projetado para ser executado no Windows ou contém um erro... Status de erro 0xc0e90002"*,
+quem bloqueou foi o **Controle Inteligente de Aplicativos** (Smart App Control) do Windows 11. Esse recurso não deixa carregar DLLs sem assinatura digital, e um plugin VST3 é uma DLL. O arquivo não está corrompido, e reinstalar não resolve.
+
+1. Abra **Segurança do Windows → Controle de aplicativos e navegador → Configurações do Controle Inteligente de Aplicativos**.
+2. Se estiver **Ativado** (ou em **Avaliação**), mude para **Desativado**.
+3. Reabra a DAW e procure os plugins de novo. No REAPER: *Preferences → Plug-ins → VST → Re-scan*.
+
+Atenção: depois de desativado, o Windows só deixa religar o Controle Inteligente de Aplicativos reinstalando ou restaurando o sistema. O Windows não permite liberar só um arquivo. O antivírus (Microsoft Defender) continua ligado normalmente.
 
 ## Primeiros passos
 
@@ -179,10 +196,12 @@ O som do instrumento passa sem mudança e sem latência. Não é preciso criar e
 ![Sabiá Anti-feedback](docs/img/SabiaAntiFeedback.png)
 
 O plugin procura apitos que crescem e se mantêm numa única frequência e coloca até 8 filtros estreitos, de cerca de 8 Hz cada.
+Ele cobre de 50 Hz a 14 kHz. Abaixo de 280 Hz usa uma análise própria, mais precisa, para separar a microfonia grave das notas do baixo e da voz.
 Notas cantadas ou tocadas que decaem naturalmente não viram filtro. Um apito que cresce 20 dB por segundo é cortado em cerca de 1,3 s.
+Enquanto ainda sobrar apito na frequência de um filtro, ele continua aprofundando até a **Profundidade máxima**.
 
 - **Sensibilidade:** comece em 50 %. Suba se algum apito escapar.
-- **Profundidade máxima:** o corte máximo de cada filtro.
+- **Profundidade máxima:** o corte máximo de cada filtro. Para tirar apito de uma gravação, use -30 dB.
 - **Congelar filtros:** mantém os filtros atuais e para de procurar novos. Use depois de passar o som.
 - **Zerar filtros** remove os filtros aprendidos. **Desligar** desliga o plugin e apaga os filtros.
 

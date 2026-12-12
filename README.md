@@ -4,15 +4,21 @@
 
 <h1 align="center">Sabiá Live</h1>
 
-Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, limpeza de ruído e controle de microfonia.
+Plugins VST3 para voz e banda **ao vivo**: afinação natural, outras vozes, limpeza de ruído, controle de microfonia e um controlador MIDI automático.
 Cada plugin faz uma coisa só, gasta menos de 1 % de um núcleo do processador e adiciona pouca ou nenhuma latência.
 Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 
-**Versão 0.3.6 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
+**Versão 0.3.7 (testes)** • Windows 64 bits • VST3 • gratuito, inclusive para uso profissional ([licença](#licença))
 
 [**Baixar o instalador**](https://github.com/RubensLuteroDev/sabia-live/releases)
 
 ![Sabiá Tunes](docs/img/SabiaTunes.png)
+
+## Novidades da 0.3.7
+
+- **Novo plugin: Sabiá MIDI Play**, um controlador MIDI automático. Ele toca em MIDI o **acorde** que o Sabiá Generation detecta no teclado ou violão, a **melodia** da voz principal (Sabiá Tunes), ou os dois juntos. Coloque um instrumento virtual depois dele (Splice Instrument, Kontakt, ReaSynth...) e esse instrumento acompanha a banda sozinho.
+- Funciona no **REAPER**. O Pro Tools (AAX) ainda não é suportado.
+- Os outros plugins não mudaram. O Sabiá MIDI Play só lê o Sabiá Link: o Tunes e o Generation funcionam exatamente como na 0.3.6.
 
 ## Novidades da 0.3.6
 
@@ -42,15 +48,16 @@ Assim cabem dezenas de instâncias na mesma sessão sem travar a DAW.
 | **Sabiá Generation** | Outras vozes (até 3 partes; até 6 fontes no coral) numa sala virtual. No modo **Referência de notas**, fica no canal do teclado ou violão e guia o tom das vozes do grupo. | 0,52 % (1 voz) | 0 ms na voz original |
 | **Sabiá Clean** | Ruído da rede elétrica (50/60 Hz) e ruído de fundo, em microfones e instrumentos. Isola peças de bateria. | 0,18 % | 0 ms (Ao vivo) / ~11 ms / ~43 ms |
 | **Sabiá Anti-feedback** | Encontra e corta a microfonia sem filtrar voz, guitarra ou baixo. | 0,23 % | 0 ms |
+| **Sabiá MIDI Play** | Controlador MIDI automático: toca o acorde do instrumento e/ou a melodia da voz num instrumento virtual. | 0,15 % | 0 ms (o acorde chega ~0,2–0,3 s depois do músico) |
 
 \* Porcentagem de um núcleo, medida num host VST3 de teste a 48 kHz. O dobro de um show com banda completa
 (10 vozes, 4 harmonizadores e 6 instrumentos) usa cerca de 10 % de um núcleo.
 
 ## Instalação
 
-1. Baixe `SabiaLive-0.3.6-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
+1. Baixe `SabiaLive-0.3.7-Setup-Windows-x64.exe` em [Releases](https://github.com/RubensLuteroDev/sabia-live/releases).
 2. Execute o instalador. Os plugins vão para `C:\Program Files\Common Files\VST3`.
-3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean** e **Sabiá Anti-feedback**.
+3. Na DAW, peça para procurar novos plugins. Eles aparecem como **Sabiá Tunes**, **Sabiá Generation**, **Sabiá Clean**, **Sabiá Anti-feedback** e **Sabiá MIDI Play** (este último na lista de instrumentos, VSTi).
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
 Clique em **Mais informações** e depois em **Executar assim mesmo**.
@@ -206,6 +213,42 @@ Enquanto ainda sobrar apito na frequência de um filtro, ele continua aprofundan
 - **Zerar filtros** remove os filtros aprendidos. **Desligar** desliga o plugin e apaga os filtros.
 
 **Na passagem de som:** abra os microfones aos poucos até perto da microfonia, deixe o plugin criar os filtros e então ligue **Congelar**.
+
+## Sabiá MIDI Play: controlador MIDI automático
+
+![Sabiá MIDI Play](docs/img/SabiaMidiPlay.png)
+
+O Sabiá MIDI Play transforma em notas MIDI o que os outros plugins Sabiá do mesmo grupo estão ouvindo. Ele não analisa áudio: só lê o Sabiá Link, por isso gasta quase nada de processador. O áudio que entrar nele passa sem mudança.
+
+**Montagem no REAPER**
+
+1. No canal do teclado ou violão, coloque um **Sabiá Generation** no modo **Referência de notas** (para tocar o acorde).
+2. Na voz principal, deixe o **Sabiá Tunes** com **Função = Voz principal** (para tocar a melodia).
+3. Crie um canal novo e coloque, nesta ordem, o **Sabiá MIDI Play** e depois o instrumento virtual (Splice Instrument, Kontakt, ReaSynth...).
+4. Use o mesmo **Grupo** (A, B, C ou D) em todos.
+
+Para ouvir dois timbres juntos, crie outro canal com outro Sabiá MIDI Play e outro instrumento.
+
+| Controle | O que faz |
+|---|---|
+| **Tocar** | Acorde do instrumento, Melodia da voz, ou Acorde + melodia. |
+| **Grupo Link** | O mesmo grupo do Generation e do Tunes que ele deve seguir. |
+| **Região** | Onde o acorde é tocado no teclado (C1 a C5; C4 = dó central, nota 60). |
+| **Canal MIDI** | Canal das notas enviadas (1 a 16). |
+| **Abertura do acorde** | Próxima (as notas ficam na mesma região e o acorde quase não pula na troca), Fechada, Aberta ou Só a fundamental. |
+| **Oitava da melodia** | Desloca a melodia de -2 a +2 oitavas. |
+| **Baixo** | Toca também a fundamental uma oitava abaixo. |
+| **Velocidade** | Força das notas (1 a 127). |
+| **Sustentar** | Quanto tempo o acorde continua soando quando o instrumento para ou o acorde fica incerto (0 a 4 s). |
+
+Comportamento:
+
+- Na troca de acorde, as notas em comum continuam soando, sem novo ataque.
+- O acorde entra cerca de 0,2–0,3 s depois do músico (tempo de reconhecer o acorde). Funciona bem para pads e camadas de fundo. A melodia acompanha a voz com poucas dezenas de milissegundos de atraso.
+- Depois de criado ou de duplicar a faixa, o plugin espera 1,5 s antes de enviar notas, para o instrumento seguinte terminar de carregar.
+- Desligar o botão **Ligado** ou o bypass da DAW solta todas as notas.
+
+O Pro Tools ainda não é suportado (precisa da versão AAX). Plugins de instrumento que travam ao serem duplicados podem ser rodados em processo separado no REAPER: botão direito no plugin → *Run as → Separate process*.
 
 ## Dicas para ao vivo
 
